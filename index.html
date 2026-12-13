@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bleona Rukiqi — Portfolio</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f5f2ed;
+            color: #292520;
+            font-family: "Montserrat", sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* NAVIGASJON */
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 7%;
+            border-bottom: 1px solid #dcd6cd;
+        }
+
+        .logo {
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 3px;
+        }
+
+        .nav-link {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* INTRODUKSJON */
+
+        header {
+            text-align: center;
+            padding: 110px 20px 100px;
+        }
+
+        .eyebrow {
+            font-size: 10px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: #8b8075;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: clamp(65px, 12vw, 150px);
+            font-weight: 400;
+            line-height: 1;
+        }
+
+        .subtitle {
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 32px;
+            font-style: italic;
+            color: #817469;
+            margin-top: 15px;
+        }
+
+        .divider {
+            width: 60px;
+            height: 1px;
+            background: #a99b8d;
+            margin: 35px auto;
+        }
+
+        .intro {
+            max-width: 600px;
+            margin: auto;
+            font-size: 13px;
+            line-height: 2;
+            color: #756c63;
+        }
+
+        /* PROSJEKTER */
+
+        .projects {
+            width: 86%;
+            max-width: 1450px;
+            margin: auto;
+            padding-bottom: 100px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #dcd6cd;
+            padding-bottom: 20px;
+            margin-bottom: 35px;
+        }
+
+        .section-heading h2 {
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 42px;
+            font-weight: 400;
+        }
+
+        .section-heading span {
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: #817469;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            display: flex;
+            flex-direction: column;
+            background: #fffdfa;
+            border: 1px solid #e0d9d0;
+            transition: transform 0.4s, box-shadow 0.4s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px #00000012;
+        }
+
+        /* FARGETEMAER */
+
+        .project-cover {
+            min-height: 320px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 35px;
+            position: relative;
+            overflow: hidden;
+            color: white;
+        }
+
+        .robot {
+            background: radial-gradient(
+                ellipse at top right,
+                #728c7d,
+                #263f36 65%,
+                #152820
+            );
+        }
+
+        .magic {
+            background: radial-gradient(
+                ellipse at top right,
+                #8c709e,
+                #44304f 65%,
+                #24192e
+            );
+        }
+
+        .cherry {
+            background: radial-gradient(
+                ellipse at top right,
+                #a33250,
+                #590d22 65%,
+                #27060e
+            );
+        }
+
+        .project-cover::before {
+            content: "";
+            position: absolute;
+            inset: 18px;
+            border: 1px solid #ffffff30;
+            pointer-events: none;
+        }
+
+        .project-number {
+            font-size: 10px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            opacity: 0.7;
+            margin-bottom: 30px;
+        }
+
+        .project-cover h3 {
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: clamp(38px, 4vw, 65px);
+            font-weight: 400;
+            line-height: 1.05;
+        }
+
+        .cover-line {
+            width: 35px;
+            height: 1px;
+            background: #ffffff70;
+            margin: 25px auto;
+        }
+
+        .cover-label {
+            font-size: 9px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+
+        /* PROSJEKTINFORMASJON */
+
+        .project-info {
+            padding: 30px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .category {
+            color: #998a7c;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .project-info h3 {
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 32px;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .project-info p {
+            font-size: 12px;
+            line-height: 1.9;
+            color: #817469;
+            margin-bottom: 30px;
+        }
+
+        .project-button {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 20px;
+            border-top: 1px solid #e0d9d0;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .arrow {
+            font-size: 24px;
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover .arrow {
+            transform: translate(4px, -4px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 65px 20px;
+            border-top: 1px solid #dcd6cd;
+        }
+
+        footer h2 {
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 38px;
+            font-weight: 400;
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #817469;
+            line-height: 2;
+        }
+
+        /* MOBIL */
+
+        @media (max-width: 900px) {
+
+            .project-grid {
+                grid-template-columns: 1fr;
+                max-width: 600px;
+                margin: auto;
+            }
+
+            .project-cover {
+                min-height: 300px;
+            }
+
+            .project-cover h3 {
+                font-size: 60px;
+            }
+
+            header {
+                padding: 80px 20px;
+            }
+
+            .projects {
+                width: 90%;
+            }
+
+            .section-heading h2 {
+                font-size: 32px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGASJON -->
+
+    <nav>
+
+        <a href="#" class="logo">
+            BR.
+        </a>
+
+        <a href="#projects" class="nav-link">
+            Mine prosjekter
+        </a>
+
+    </nav>
+
+
+    <!-- INTRODUKSJON -->
+
+    <header>
+
+        <p class="eyebrow">
+            Student Portfolio / 2026
+        </p>
+
+        <h1>Portfolio</h1>
+
+        <p class="subtitle">
+            Bleona Rukiqi
+        </p>
+
+        <div class="divider"></div>
+
+        <p class="intro">
+            En samling av mine tre obligatoriske oppgaver.
+            Prosjektene presenterer min kreative og tekniske
+            utvikling gjennom visuelt design, 3D-modellering
+            og animasjon.
+        </p>
+
+    </header>
+
+
+    <!-- PROSJEKTER -->
+
+    <main class="projects" id="projects">
+
+        <div class="section-heading">
+
+            <h2>Obligatoriske oppgaver</h2>
+
+            <span>01 — 03</span>
+
+        </div>
+
+
+        <div class="project-grid">
+
+
+            <!-- OBLIG 1 -->
+
+            <a class="project-card"
+               href="https://bleonapestisha.github.io/robot-in-wonderland/"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <div class="project-cover robot">
+
+                    <p class="project-number">
+                        Oblig 01
+                    </p>
+
+                    <h3>
+                        Robot in<br>
+                        Wonderland
+                    </h3>
+
+                    <div class="cover-line"></div>
+
+                    <p class="cover-label">
+                        Project No. 01
+                    </p>
+
+                </div>
+
+                <div class="project-info">
+
+                    <p class="category">
+                        Obligatorisk oppgave 01
+                    </p>
+
+                    <h3>Robot in Wonderland</h3>
+
+                    <p>
+                        Utforsk mitt første prosjekt,
+                        Robot in Wonderland, med
+                        prosjektpresentasjon og dokumentasjon.
+                    </p>
+
+                    <div class="project-button">
+                        Se prosjekt
+                        <span class="arrow">↗</span>
+                    </div>
+
+                </div>
+
+            </a>
+
+
+            <!-- OBLIG 2 -->
+
+            <a class="project-card"
+               href="https://bleonapestisha.github.io/Oblig2-Magic-Workshop/"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <div class="project-cover magic">
+
+                    <p class="project-number">
+                        Oblig 02
+                    </p>
+
+                    <h3>
+                        Magic<br>
+                        Workshop
+                    </h3>
+
+                    <div class="cover-line"></div>
+
+                    <p class="cover-label">
+                        Project No. 02
+                    </p>
+
+                </div>
+
+                <div class="project-info">
+
+                    <p class="category">
+                        Obligatorisk oppgave 02
+                    </p>
+
+                    <h3>Magic Workshop</h3>
+
+                    <p>
+                        Utforsk mitt andre prosjekt,
+                        Magic Workshop, med
+                        prosjektpresentasjon og dokumentasjon.
+                    </p>
+
+                    <div class="project-button">
+                        Se prosjekt
+                        <span class="arrow">↗</span>
+                    </div>
+
+                </div>
+
+            </a>
+
+
+            <!-- OBLIG 3 -->
+
+            <a class="project-card"
+               href="https://bleonarukiqi.github.io/Oblig3_3D/"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <div class="project-cover cherry">
+
+                    <p class="project-number">
+                        Oblig 03
+                    </p>
+
+                    <h3>
+                        Lost<br>
+                        Cherry
+                    </h3>
+
+                    <div class="cover-line"></div>
+
+                    <p class="cover-label">
+                        Project No. 03
+                    </p>
+
+                </div>
+
+                <div class="project-info">
+
+                    <p class="category">
+                        Obligatorisk oppgave 03
+                    </p>
+
+                    <h3>Tom Ford — Lost Cherry</h3>
+
+                    <p>
+                        En elegant 3D-produktreklame
+                        inspirert av Tom Ford Lost Cherry,
+                        med glass, kirsebær, vann og animasjon.
+                    </p>
+
+                    <div class="project-button">
+                        Se prosjekt
+                        <span class="arrow">↗</span>
+                    </div>
+
+                </div>
+
+            </a>
+
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>Bleona Rukiqi</h2>
+
+        <p>Student Portfolio</p>
+
+        <div class="divider"></div>
+
+        <p>
+            Obligatoriske oppgaver 01 — 03
+        </p>
+
+        <p>© 2026 Bleona Rukiqi</p>
+
+    </footer>
+
+</body>
+</html>
